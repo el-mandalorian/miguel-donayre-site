@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Two models I built to help decide what to preorder and which back issues have steady demand and room to appreciate."><title>Comic book investing — Miguel Donayre</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#00567b;color:#fffaf0;font-family:"Helvetica Neue",Helvetica,sans-serif}
+main{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:100svh;padding:6vw}
+img,main:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:55% 28%;transform:translateX(18%) scale(1.41);transform-origin:55% 28%;transition:opacity .45s}
+img+img{opacity:0;transform:translateX(14%) scale(1.33)}
+.fun img:nth-child(2){opacity:1}
+main:after{transform:none;content:'';z-index:-1;background:linear-gradient(90deg,#003c60 0%,#004669de 9%,transparent 57%)}
+h1,h2{font-weight:700;font-size:min(11.5vw,22vh);line-height:.86;letter-spacing:-.085em;margin:0 0 .34em -.055em}nav{display:flex;gap:10px}
+button,a{font:500 clamp(14px,1.25vw,21px) "Helvetica Neue",sans-serif;cursor:pointer;color:inherit;border:1px solid #fffc;border-radius:50px;padding:.85em 1.65em;background:#00395224;text-decoration:none;display:inline-block;transition:.2s}
+button:hover,a:hover,button:focus-visible{background:#fffaf0;color:#003957}
+h2{font-size:8vw}p{font-size:clamp(18px,1.65vw,30px);line-height:1.4;letter-spacing:-.03em;max-width:37vw}section button{margin-right:8px}
+@media(max-aspect-ratio: 11/10){
+main{align-items:end;padding:7vw 6vw 9svh}img,img+img{transform:none;object-position:55% 50%;height:88%}img+img{object-position:62% 50%}
+main:after{height:100%;background:linear-gradient(0deg,#002740 12%,#002740b0 34%,transparent 60%)}
+h1{font-size:20vw}h2{font-size:14vw}p{max-width:85vw}nav{gap:2vw}nav button{flex:1;padding:1em 0}div{width:100%}main:has(section:not([hidden])):after{background:linear-gradient(0deg,#002740 16%,#002740db 40%,transparent 74%)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+div nav button:first-child{background:#fffaf0;color:#003957;font-weight:600}
+div nav button:first-child:hover{background:white}
+.about article{max-width:43vw}
+.about p{line-height:1.48}
+@media(max-aspect-ratio:11/10){.about article{max-width:88vw}}
+
+.contact{display:flex;align-items:center;gap:1.4em;margin-top:22px;font-size:14px}
+.contact a{border:0;padding:3px 0;font:inherit;background:transparent;color:inherit;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px}
+.contact a:hover,.contact a:focus-visible{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+section nav a,div nav button{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.about p,.projects p,.fun p{letter-spacing:-.016em;line-height:1.46}
+.projects p strong{font-size:1.14em;letter-spacing:-.04em}
+@media(max-aspect-ratio:11/10){.contact{margin-top:15px}main.fun:has(section:not([hidden])){padding-top:42svh}.fun img:nth-child(2){height:52svh;object-position:60% 46%;mask-image:linear-gradient(black 57%,transparent 94%)}main.fun:has(section:not([hidden])):after{background:linear-gradient(0deg,#002740 49%,#002740df 59%,transparent 73%)}}
+@media(prefers-reduced-motion:no-preference){
+::view-transition-old(root){animation:fade .32s ease both reverse}
+::view-transition-new(root){animation:fade .38s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes arrive{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+main>div,main>section{animation:arrive .46s ease both}
+nav a:hover,nav button:hover{transform:translateY(-2px)}
+main img{transition:none}
+}
+:root{--paper:#fcfbf8;--ink:#10243a;--blue:#005b91;--bar:78px;--edge:clamp(24px,5vw,100px)}
+html{scroll-padding-top:var(--bar)}
+body:not(.landing){background:var(--paper);color:var(--ink)}
+body.interest{background:#003654;color:white;--blue:#a3e7ff;--paper:#003654}
+#inside{min-height:100svh}
+#inside :is(a,button){font:inherit;border:0;border-radius:0;background:none;color:inherit;padding:0}
+#inside p{max-width:none;font-size:clamp(17px,1.3vw,22px);letter-spacing:-.014em;line-height:1.55;margin:0 0 1.2em;text-wrap:pretty}
+#inside h2{font-size:clamp(64px,6.9vw,142px);letter-spacing:-.079em;margin:0 0 .42em -.052em;line-height:.96}
+#inside h2:focus{outline:none}
+#inside .bar{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--bar);padding-inline:var(--edge);border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent);background:var(--paper)}
+#inside .brand{font-weight:700;letter-spacing:-.065em;font-size:23px}
+#inside .external{justify-self:end;font-size:15px}
+.bar nav{gap:clamp(20px,3vw,60px);font-size:15px}
+.bar a{min-height:44px;display:flex;align-items:center;position:relative;width:fit-content}
+.bar nav a:after{content:'';position:absolute;bottom:3px;width:100%;height:2px;background:var(--blue);transform:scaleX(0);transition:transform .24s}
+.bar nav a:is(:hover,[aria-current]):after{transform:scaleX(1)}
+.bar a[aria-current]{font-weight:650!important}
+#inside .bar a:hover{transform:none;color:var(--blue)}
+#inside .layout{display:grid;grid-template-columns:44% 56%;align-items:start}
+.portrait{position:sticky;top:var(--bar);height:calc(100svh - var(--bar));overflow:hidden;margin:0}
+#inside .portrait img{position:static;transform:none;display:block;object-fit:cover;height:100%;width:100%;object-position:56% 34%;animation:portrait .85s cubic-bezier(.18,.72,.2,1)}
+#inside .reading{padding:clamp(45px,5vw,100px) 7vw 5vw 6vw;min-width:0}
+#inside .lead{font-size:clamp(26px,2.3vw,48px);line-height:1.19;letter-spacing:-.042em;font-weight:500;margin-bottom:1.25em}
+#inside .lead em{font:italic 1.07em Georgia,serif;color:var(--blue);letter-spacing:-.055em}
+#inside .reading p a{display:inline;text-decoration:underline;text-underline-offset:4px;color:var(--blue)}
+#inside .reading strong{font-weight:650}
+#inside h3{margin:1.5em 0 .55em;font-size:clamp(25px,2.05vw,42px);letter-spacing:-.045em;line-height:1.12}
+#inside .byline{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--blue);margin-bottom:28px}
+.byline:before,.byline:after{content:'';width:7px;height:7px;background:currentColor;border-radius:100%}
+.byline span{height:1px;background:currentColor;width:55px}
+#inside .next{display:flex;align-items:center;justify-content:space-between;font-size:20px;letter-spacing:-.03em;font-weight:550;border-top:1px solid currentColor;margin-top:38px;padding:20px 0;transition:color .2s}
+.next span{font-size:28px;transition:transform .2s}
+#inside .next:hover{color:var(--blue)}
+.next:hover span{transform:translateX(5px)}
+#inside .meter{position:absolute;left:0;bottom:-1px;height:2px;background:var(--blue);width:var(--read,0%)}
+#inside .hobbies{grid-template-columns:51% 49%;background:linear-gradient(100deg,#003654,#004768)}
+.hobbies .portrait{order:2}
+#inside .hobbies img{object-position:59% 43%;mask-image:linear-gradient(90deg,transparent,#000 18%)}
+#inside .hobbies .reading{padding-inline:var(--edge) 3vw;align-self:center}
+.hobbies details{border-bottom:1px solid #ffffff55}
+.hobbies details:first-of-type{border-top:1px solid #ffffff55}
+.hobbies summary{cursor:pointer;display:flex;align-items:center;gap:20px;list-style:none;padding:19px 0;font-size:clamp(22px,2vw,38px);letter-spacing:-.04em;font-weight:550}
+summary::-webkit-details-marker{display:none}
+.hobbies summary svg{width:38px;height:38px;color:#a3e7ff}
+.hobbies summary:after{content:'+';font-size:28px;font-weight:300;margin-left:auto}
+.hobbies details[open] summary:after{content:'−'}
+.hobbies summary:hover,.hobbies details[open] summary{color:#a3e7ff}
+#inside .hobbies details p{margin:0 1vw 25px 58px}
+.hobbies details[open] p,.story{animation:arrive .35s ease-out}
+#inside .hobbies .next{border:0;margin:12px 0 0;color:#a3e7ff}
+#inside .portfolio{grid-template-columns:43% 57%}
+#inside .portfolio img{object-position:54% 72%}
+#inside .portfolio .reading{padding-top:4vw}
+#inside .switch{display:flex;gap:clamp(14px,2.2vw,55px);font-size:clamp(15px,1.15vw,20px);border-bottom:1px solid #b8c5cc}
+#inside .switch a{padding:14px 0;letter-spacing:-.02em;border-bottom:3px solid transparent}
+#inside .switch a:is(:hover,[aria-current]){color:var(--blue);border-color:var(--blue);font-weight:600;transform:none}
+#inside .story h3{font-size:clamp(30px,2.7vw,52px);margin:.45em 0}
+.art{display:flex;justify-content:space-between;align-items:center;color:var(--blue);margin-top:26px}
+.art svg{width:clamp(140px,13vw,220px)}
+.art span{font:italic clamp(22px,2vw,38px) Georgia;letter-spacing:-.05em}
+#inside .portfolio .next{margin-top:24px}
+@keyframes portrait{from{scale:1.035}to{scale:1}}
+@media(max-width:840px),(max-aspect-ratio: 9/10){
+:root{--bar:98px}
+#inside .bar{grid-template-columns:1fr auto;grid-template-rows:50px 47px}
+.bar nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:8px}
+#inside .layout{display:flex;flex-direction:column}
+#inside .portrait{position:relative;top:0;order:0;width:100%;height:clamp(240px,39svh,460px)}
+#inside .portrait img{object-position:56% 25%}
+#inside .portfolio .portrait{height:clamp(265px,43svh,490px)}
+#inside .portfolio img{object-position:53% 88%}
+#inside .hobbies img{mask-image:none;object-position:55% 32%}
+#inside .reading,#inside .hobbies .reading,#inside .portfolio .reading{padding:30px var(--edge);width:100%}
+#inside h2{font-size:clamp(56px,13vw,90px);margin-bottom:24px}
+#inside .hobbies details p{margin:0 0 22px}
+#inside .switch{justify-content:space-between;gap:5px}
+#inside .switch a{font-size:clamp(13px,3.8vw,17px)}
+#inside .art{margin-top:16px}
+#inside .brand{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:840px),(max-aspect-ratio:9/10){
+#inside .portfolio .portrait{height:max(60vw, min(43svh,490px))}
+#inside .hobbies .portrait{height:max(54vw, min(39svh,460px))}
+#inside .portfolio img{object-position:53% 76%}
+}
+@media(min-width:841px) and (min-aspect-ratio: 9/10) and (max-aspect-ratio: 6/5){
+#inside .hobbies .portrait{height:min(84vw,calc(100svh - var(--bar)))}
+#inside .hobbies img{object-position:60% 48%;mask-image:linear-gradient(black 83%,transparent),linear-gradient(90deg,transparent,#000 12%);mask-composite:intersect}
+}
+@media(max-height:500px) and (min-width:841px){
+#inside .portfolio .portrait{height:37vw}
+}
+#inside .portfolio .art{margin:18px 0 12px}
+#inside .portfolio .art svg{width:106px}
+#inside .portfolio .story h3{margin-top:10px}
+#inside .hobbies a.related{font-weight:600;color:#b5eaff;margin:-10px 0 18px 58px;padding:8px 0}
+#inside .related:hover{text-decoration:underline}
+#inside a:focus-visible,#inside button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:840px),(max-aspect-ratio:9/10){#inside .hobbies a.related{margin-left:0}}
+#inside .reading>h1{font-size:clamp(64px,6.9vw,142px);letter-spacing:-.079em;margin:0 0 .42em -.052em;line-height:.96}
+#inside .reading>h1:focus{outline:none}
+@media(max-width:840px),(max-aspect-ratio:9/10){#inside .reading>h1{font-size:clamp(56px,13vw,90px);margin-bottom:24px}}
+#inside .reading>h2{font-size:clamp(25px,2.05vw,42px);letter-spacing:-.045em;line-height:1.12;margin:1.5em 0 .55em}
+#inside .story>h2{font-size:clamp(30px,2.7vw,52px);letter-spacing:-.045em;line-height:1.12;margin:10px 0 .45em}
+main nav a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+main nav a:first-child{background:#fffaf0;color:#003957;font-weight:600}
+@media(max-aspect-ratio:11/10){main nav a{flex:1;padding:1em 0}}
+main nav a:focus-visible{outline:3px solid white}
+.contact a{min-height:24px}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+#inside .portfolio .choices button{min-width:135px}
+#inside .portfolio .story h3{font-size:1.38rem;letter-spacing:-.03em;margin:1.6em 0 .6em}.story figure{margin:1rem 0;font-size:15px;line-height:1.5}.story figure img{width:100%;display:block;border:1px solid #ccdce6;border-radius:12px;margin-bottom:8px;cursor:zoom-in}.story figcaption{font-style:italic;margin-top:6px}#inside .profile .reading p,#inside .story p{line-height:1.58;margin-bottom:1.32em;max-width:62ch}
+#inside .profile .reading .lead{line-height:1.22}
+#inside .reading .focus,#inside .story.p2 p:first-of-type{font:italic clamp(23px,2vw,34px)/1.32 Georgia;color:var(--blue);padding:6px 0 6px 20px;border-left:3px solid;margin:30px 0}
+#inside .profile .reading h2{border-top:1px solid #cedee7;padding-top:26px}
+#inside .switch{display:grid;grid-template-columns:1.08fr 1.22fr .85fr;gap:5px;border:0;margin:18px 0 32px;scroll-margin-top:calc(var(--bar) + 12px)}
+#inside .switch a{display:flex;flex-direction:column;gap:6px;background:#eaf4fa;color:#063754;padding:12px;border:0;border-radius:6px;font-size:clamp(14px,1.2vw,20px);font-weight:600}
+#inside .switch small{font-size:12px;font-weight:500}
+#inside .switch a:hover{background:#c9e7f7}
+#inside .switch a[aria-current]{background:#003957;color:white}
+#inside .portfolio .story h3{margin:1.6em 0 .6em;color:var(--blue)}
+#inside .story figure img{position:static;transform:none;z-index:auto;opacity:1;height:auto;width:100%;object-fit:contain}
+#inside .story figure a{display:block;color:var(--blue);font-weight:600}
+#inside .story.p1 p:last-child{font:italic 25px/1.35 Georgia;color:var(--blue)}
+#inside .story.p0 h3{border-top:1px solid #bed3df;padding-top:24px}
+#inside .connect{background:#003957;color:white;padding:clamp(21px,3vw,44px);margin-top:32px;border-radius:10px}
+#inside .connect h3{margin:0 0 12px;color:white}
+#inside .connect a{color:#b8edff;font-weight:600;padding:10px 0}
+@media(max-width:1100px){#inside .switch a{font-size:14px;padding:10px 6px}}
+@media(max-width:390px){#inside .switch a{font-size:13px}}
+a:focus-visible,summary:focus-visible{outline:3px solid currentColor;outline-offset:4px}#inside .connect a:focus-visible{outline-color:white}#inside .profile .reading .focus{margin-block:1.35em}#inside .profile .reading .focus+p{margin-bottom:.85em}#inside .profile .reading>h2{margin-top:1.8em}#inside .hobbies summary{min-height:52px}#inside .hobbies summary svg{flex-shrink:0}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}main nav a{padding-inline:1.12em;background:#00395788}
+main nav a:hover,main nav a:focus-visible{background:#fffaf0;color:#003957}
+@media(max-aspect-ratio:11/10),(max-width:760px){main nav{display:grid;grid-template-columns:1fr 1fr;gap:10px}main nav a{padding:12px 8px}}
+#inside .bar .external,#inside .connect a{padding:9px 18px;border:1px solid currentColor;border-radius:99px;min-height:0;font-weight:550}
+#inside .bar .external:hover,#inside .bar .external:focus-visible{color:var(--paper);background:var(--blue)}
+#inside .connect a:hover{background:white;color:#003957}
+#inside .related,#inside .next,.story figure a{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media(max-width:840px){#inside .bar .external{padding:7px 14px;font-size:14px}}
+</style><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="canonical" href="https://el-mandalorian.github.io/miguel-donayre-site/comics.html"><meta property="og:title" content="Comic book investing — Miguel Donayre"><meta property="og:description" content="Two models I built to help decide what to preorder and which back issues have steady demand and room to appreciate."><meta property="og:image" content="https://el-mandalorian.github.io/miguel-donayre-site/share.jpg"><meta property="og:image:alt" content="Miguel Donayre seated against a blue studio backdrop"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://el-mandalorian.github.io/miguel-donayre-site/comics.html"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://el-mandalorian.github.io/miguel-donayre-site/comics.html","name":"Comic book investing — Miguel Donayre","description":"Two models I built to help decide what to preorder and which back issues have steady demand and room to appreciate.","author":{"@type":"Person","name":"Miguel Donayre","url":"https://el-mandalorian.github.io/miguel-donayre-site/","image":"https://el-mandalorian.github.io/miguel-donayre-site/01.jpg","sameAs":["https://www.linkedin.com/in/miguel-donayre/"]}}</script></head><body class="paper">
+<div id="inside">
+<header class="bar"><a href="index.html" class="brand" data-key="home">Miguel Donayre</a>
+<nav aria-label="Main"><a href="index.html" data-key="home">Home</a><a href="about.html" data-key="about">About Me</a><a href="interests.html" data-key="interests">Interests</a><a href="projects.html" data-key="projects" aria-current="page">Projects</a></nav>
+<a class="external" href="https://www.linkedin.com/in/miguel-donayre/" target="_blank" rel="noopener">LinkedIn</a><div class="meter"></div></header>
+<div class="layout portfolio" role="main"><figure class="portrait"><img alt="Miguel wearing his sneakers" src="06.jpg"></figure><article class="reading"><h1 tabindex="-1">Projects</h1><nav class="switch" aria-label="Choose project"><a href="wardrobe.html" data-key="projects/wardrobe"><small>01</small>AI Wardrobe</a><a href="small-business.html" data-key="projects"><small>02</small>Small business</a><a href="comics.html" aria-current="page" data-key="projects/comics"><small>03</small>Comics</a></nav><div class="story p1"><h2>Comic Book Investing</h2><p>I've been collecting comic books for years, and I've got some books in my collection that I'll probably never part with. But the investor in me has always been fascinated by what makes one book worth thousands while another ends up in the dollar bin.</p><p>So I decided to combine two things I'm obsessed with. Comic books and AI.</p><p>I wanted to see if I could teach AI to recognize some of the same things I've learned to look for after years of collecting, and more importantly, identify patterns I might never see on my own. AI can analyze historical sales, market trends and collector behavior at a scale that would take me weeks, if not years, to work through manually.</p><p>I'm using that data to train machine learning models to predict a book's potential for appreciation. The biggest challenge? The data itself. Comic book sales are scattered across multiple marketplaces, and everything from the printing and cover variant to the condition and grading can significantly impact a book's value. Before I can teach a model what to look for, I have to make sure it's learning from the right data.</p><p>I approach comic book investing from two angles.</p><h3>New Releases &amp; Variants</h3><p>When I'm looking at six different covers for the same issue, I already know which one I like. What I want to know is which one people will still be hunting for six months from now.</p><p>Take <em>Absolute Batman #1</em>. When it came out in October 2024, you could walk into just about any comic book store and pick it up for $4.99. Fast-forward two years, and a CGC 9.8 copy has sold for $610. Even a raw (ungraded) copy sold for $321 in December 2026.</p><p>That's what fascinates me. How do you identify that $5 book while it's still sitting on the shelf?</p><h3>Back Issues &amp; Established Keys</h3><p>Some comics are what I'd consider blue-chip investments. <em>The Amazing Spider-Man #300</em>, featuring the first full appearance of Venom, is a great example.</p><p>And yes, before my fellow collectors come after me, I know about #298 and #299. We're keeping it simple here.</p><p>But even with an established book, timing matters. Am I buying at a premium? Is the market correcting? Is there room for appreciation? And how quickly could I sell it if I wanted to?</p><p>Those are the kinds of questions I'm using AI to help answer.</p><p><strong>I've spent years learning how to spot a good comic. Now I'm teaching AI what to look for.</strong></p></div><aside class="connect"><h3>Let’s connect.</h3><p>Whether it’s AI, technology, comic books or sneakers, I’m always up for a good conversation.</p><a href="https://www.linkedin.com/in/miguel-donayre/" target="_blank" rel="noopener">Connect on LinkedIn</a></aside></article></div></div>
+<script>const meter=()=>{const h=document.documentElement.scrollHeight-innerHeight;document.querySelector('.meter').style.setProperty('--read',(h>1?Math.min(100,scrollY/h*100):0)+'%')};addEventListener('scroll',meter,{passive:true});new ResizeObserver(meter).observe(document.body);addEventListener('keydown',e=>{if(e.key==='Escape')location.href='index.html'})</script></body></html>
