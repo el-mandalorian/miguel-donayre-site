@@ -1,0 +1,83 @@
+:root{--ease:cubic-bezier(.22,.64,.24,1)}
+.landing h1 span{display:inline-block}
+#inside .menuToggle{display:none}
+#inside .bar{transition:background-color .22s}
+@supports(backdrop-filter:blur(12px)){
+ #inside .bar.scrolled{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:color-mix(in srgb,var(--paper) 91%,transparent)}
+}
+.bar nav{position:relative}
+.bar nav.enhanced a:after{display:none}
+.tracker{position:absolute;bottom:3px;left:0;height:2px;background:var(--blue);pointer-events:none;transition:translate .55s var(--ease),width .55s var(--ease)}
+#inside .meter{height:3px}
+#inside .switch a{transition:background-color .34s,color .34s}
+#inside .switch a[aria-current]{view-transition-name:selection}
+#inside .story figure a{cursor:zoom-in}
+#inside .hobbies details[open] p,#inside .story,#inside .portrait img,.landing main>div{animation:none}
+#inside .hobbies details summary:after{content:'';width:18px;height:18px;flex:none;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat;transition:background-size .44s,rotate .55s var(--ease)}
+#inside .hobbies details[open]:not(.closing) summary:after{rotate:180deg;background-size:100% 2px,2px 0}
+dialog.viewer{max-width:min(94vw,1020px);max-height:92svh;padding:0;border:none;background:var(--paper);color:var(--blue);overscroll-behavior:contain}
+.viewer::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent);backdrop-filter:blur(7px)}
+.viewer img{position:static;width:100%;height:auto;transform:none;display:block;z-index:auto;opacity:1}
+.viewer button{position:sticky;top:6px;float:right;margin:6px 6px -52px 0;background:var(--blue);color:var(--paper);height:46px;width:46px;padding:0;font-size:26px;border-radius:50%}
+body:has(.viewer[open]){overflow:hidden}
+@media(max-width:840px),(max-aspect-ratio:9/10){
+ :root:has(.menuToggle){--bar:64px}
+ #inside .bar:has(.menuToggle){grid-template-columns:1fr auto;grid-template-rows:64px;height:64px}
+ #inside .bar .menuToggle{display:flex;gap:12px;align-items:center;min-height:44px;padding-inline:10px;font-size:16px;font-weight:600}
+ .menuToggle i{position:relative;width:20px;height:14px}
+ .menuToggle i:before,.menuToggle i:after{content:"";position:absolute;inset:3px 0 auto;height:1.5px;background:currentColor;transition:transform .46s}
+ .menuToggle i:after{top:10px}
+ [aria-expanded=true] i:before{transform:translateY(3.5px) rotate(45deg)}
+ [aria-expanded=true] i:after{transform:translateY(-3.5px) rotate(-45deg)}
+ #inside .bar nav.enhanced{display:none;position:absolute;grid-row:auto;inset:100% 0 auto;padding:8px var(--edge) 20px;background:var(--paper);box-shadow:0 20px 24px #00395722;max-height:calc(100dvh - 64px);overflow:auto}
+ #inside .bar.open nav.enhanced{display:block}
+ #inside .bar nav.enhanced a{font-size:22px;min-height:54px;width:100%;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent)}
+ .bar nav [aria-current]:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:10px}
+ .tracker{display:none}
+ #inside .bar nav .external{width:max-content!important;min-height:44px!important;font-size:16px!important;margin:10px auto 0 0;border:1px solid currentColor!important}
+}
+@keyframes rise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes slideDown{from{opacity:0;translate:0 -9px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .landing:not(.returning) :is(h1 span,.signature,nav a){animation:rise .86s var(--ease) backwards;animation-delay:var(--delay,35ms)}
+ .landing .signature{--delay:.46s}
+ .bar.open nav{animation:slideDown .5s var(--ease)}
+ .viewer[open]{animation:rise .82s var(--ease) both}
+ .landing nav a:active,#inside .switch a:active{scale:.97}
+ .bar{view-transition-name:topbar}
+ .tracker{view-transition-name:navline}
+ ::view-transition-group(*){animation-duration:.94s;animation-timing-function:var(--ease)}
+ ::view-transition-group(selection),::view-transition-group(navline){animation-duration:.63s}
+ ::view-transition-old(root){animation:fade .43s ease reverse both}
+ ::view-transition-new(root){animation:fade .74s .13s var(--ease) both}
+}
+@keyframes unmask{from{clip-path:inset(-20% 0 115%);translate:0 48%}to{clip-path:inset(-20% -12% -38%);translate:0 0}}
+@keyframes menuItem{from{opacity:0;translate:-24px 0}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ .landing:not(.returning) h1 span{animation-name:unmask;animation-duration:1.12s}
+ .landing nav a{transition:color .36s,background-color .36s,transform .54s var(--ease)}
+ .bar.open nav a{animation:menuItem .55s var(--ease) backwards}
+ .bar.open nav a:nth-child(2){animation-delay:65ms}
+ .bar.open nav a:nth-child(3){animation-delay:130ms}
+ .bar.open nav a:nth-child(4){animation-delay:195ms}
+ .bar.open nav a:nth-child(5){animation-delay:260ms}
+ .bar.open nav a:nth-child(6){animation-delay:325ms}
+ .viewer[open]::backdrop{animation:fade .55s both}
+ #inside .story figure a{display:block;overflow:hidden}
+}
+@media(prefers-reduced-motion:reduce){.tracker,#inside .bar *,#inside .hobbies summary:after{transition:none!important}}
+#inside .viewpoint .essay{display:block;width:100%;padding:0}
+#inside .viewpoint .portrait img{object-position:50% 14%}
+#inside .viewpoint .preface{padding:clamp(40px,4vw,84px) 5vw 104px}
+#inside .viewpoint .preface h1{font-size:6.2vw;color:inherit;margin:0 0 22px}
+#inside .viewpoint .preface p{color:inherit;margin:0}
+#inside .viewpoint .preface svg{height:94px}
+#inside .viewpoint .feature{padding:3vw 5vw 6vw}
+@media(max-width:840px),(max-aspect-ratio:9/10){
+ #inside .viewpoint .portrait img{object-position:50% 15%}
+ #inside .viewpoint .preface{padding:28px var(--edge) 71px}
+ #inside .viewpoint .preface h1{font-size:min(13vw,76px);margin-bottom:14px}
+ #inside .viewpoint .preface svg{height:63px}
+ #inside .viewpoint .feature{padding:32px var(--edge) 56px}
+}
+@media(min-width:560px) and (max-width:840px){#inside .viewpoint .portrait img{object-position:50% 10%}}
