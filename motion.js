@@ -1,4 +1,5 @@
 (()=>{
+if(innerWidth<=900)document.querySelector(".spread details")?.removeAttribute("open");
 const one=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const mobile=matchMedia('(max-width:840px),(max-aspect-ratio:9/10)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
 const bar=one('.bar'),photo=one('.portrait img,main>img'),home=one('.landing'),projects=one('.switch');
