@@ -3,7 +3,11 @@
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
-</script><script>try{if((location.search==='?replay=1'||!sessionStorage.getItem("name-intro"))&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("first");sessionStorage.setItem("name-intro","1")}}catch{}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miguel Donayre — Enterprise AI &amp; Engineering Leader</title>
+</script><script>{
+const visit=performance.getEntriesByType("navigation")[0]?.type;
+const internal=document.referrer.startsWith(location.origin+"/");
+if((location.search==='?replay=1'||visit==='reload'||(!internal&&visit!=='back_forward'))&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("first");
+}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Miguel Donayre — Enterprise AI &amp; Engineering Leader</title>
 <style>
 [hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:#00567b;color:#fffaf0;font-family:"Helvetica Neue",Helvetica,sans-serif}
 main{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:100svh;padding:6vw}
